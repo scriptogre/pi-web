@@ -38,6 +38,17 @@ describe('session data helpers', () => {
     expect(lookups.labelMap.get('a1')).toBe('Important');
   });
 
+  it('shows the newest context_edit content for its target', () => {
+    const entries = [
+      { id: 'a1', type: 'message', message: { role: 'assistant', content: [{ type: 'text', text: 'draft' }] } },
+      { id: 'e1', type: 'context_edit', targetId: 'a1', replacement: { content: [{ type: 'text', text: 'first' }] } },
+      { id: 'e2', type: 'context_edit', targetId: 'a1', replacement: { content: [{ type: 'text', text: 'second' }] } },
+      { id: 'e3', type: 'context_edit', targetId: 'a1', replacement: null },
+    ];
+    const lookups = buildSessionLookups(entries);
+    expect(lookups.byId.get('a1').message).toEqual({ role: 'assistant', content: [{ type: 'text', text: 'second' }] });
+  });
+
   it('applies label clear entries when building label lookups', () => {
     const entries = [
       { id: 'a1', type: 'message', message: { role: 'assistant', content: 'done' } },
