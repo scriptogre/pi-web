@@ -52,6 +52,13 @@ export function buildSessionLookups(entries = []) {
       }
     }
 
+    // Show what the model sees: a context_edit swaps its target's content (pi's buildSessionProjection).
+    // shortcut: applies on every branch, not only the edit's own, upgrade if edits start landing on side branches.
+    const target = entry?.type === 'context_edit' && byId.get(entry.targetId);
+    if (target?.message && entry.replacement?.content) {
+      target.message = { ...target.message, content: entry.replacement.content };
+    }
+
     if (entry?.type === 'label' && entry.targetId) {
       if (entry.label) labelMap.set(entry.targetId, entry.label);
       else labelMap.delete(entry.targetId);
