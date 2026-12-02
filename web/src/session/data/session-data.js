@@ -59,6 +59,15 @@ export function buildSessionLookups(entries = []) {
       target.message = { ...target.message, content: entry.replacement.content };
     }
 
+    // Show pi-rewrite-auto's rewrite in place of the reply it follows. Display only: pi's context keeps the original.
+    const rewritten =
+      entry?.type === 'custom' && entry.customType === 'rewrite-auto' && byId.get(entry.parentId);
+    if (rewritten?.message && entry.data?.reply?.after)
+      rewritten.message = {
+        ...rewritten.message,
+        content: [{ type: 'text', text: entry.data.reply.after }],
+      };
+
     if (entry?.type === 'label' && entry.targetId) {
       if (entry.label) labelMap.set(entry.targetId, entry.label);
       else labelMap.delete(entry.targetId);

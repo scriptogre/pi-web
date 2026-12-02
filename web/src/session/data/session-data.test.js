@@ -49,6 +49,21 @@ describe('session data helpers', () => {
     expect(lookups.byId.get('a1').message).toEqual({ role: 'assistant', content: [{ type: 'text', text: 'second' }] });
   });
 
+  it('shows the pi-rewrite-auto rewrite in place of its reply', () => {
+    const entries = [
+      { id: 'a1', type: 'message', message: { role: 'assistant', content: [{ type: 'text', text: 'original' }] } },
+      {
+        id: 'r1',
+        parentId: 'a1',
+        type: 'custom',
+        customType: 'rewrite-auto',
+        data: { reply: { before: 'original', after: 'rewrite' } },
+      },
+    ];
+    const lookups = buildSessionLookups(entries);
+    expect(lookups.byId.get('a1').message.content).toEqual([{ type: 'text', text: 'rewrite' }]);
+  });
+
   it('applies label clear entries when building label lookups', () => {
     const entries = [
       { id: 'a1', type: 'message', message: { role: 'assistant', content: 'done' } },
