@@ -5357,12 +5357,6 @@
       transform: translateX(-50%) scale(1);
     }
 
-    /* New entry highlight */
-    .new-entry-highlight {
-      transition: box-shadow 0.8s ease-out;
-      box-shadow: 0 0 0 2px var(--accent);
-    }
-
     /* Full-Screen Sheet (reusable panel) */
     .pi-sheet-backdrop {
       position: fixed;
