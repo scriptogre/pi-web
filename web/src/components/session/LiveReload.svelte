@@ -56,22 +56,6 @@
       }
     };
 
-    // New-entry highlight (after Svelte renders the reactive path).
-    function highlightNewEntry(node) {
-      node.classList.add('new-entry-highlight');
-      setTimeout(() => {
-        node.classList.remove('new-entry-highlight');
-      }, 1500);
-    }
-    function highlightNewEntries(newIds) {
-      requestAnimationFrame(() => {
-        newIds.forEach((id) => {
-          const el = documentImpl.getElementById('entry-' + id);
-          if (el) highlightNewEntry(el);
-        });
-      });
-    }
-
     // "seen" set seeded from the model (the DOM may not be flushed yet at startup).
     const LIVE_ENTRY_STATE = {
       seen: new Set((model?.entries || []).map((e) => e.id).filter(Boolean)),
@@ -170,7 +154,6 @@
         onReloaded: (data) => {
           reconcileEntries(data.entries);
         },
-        onNewEntries: highlightNewEntries,
       }).catch((err) => {
         console.error('Live update failed:', err);
       });
