@@ -128,8 +128,14 @@ export function setupSessionGlobals({ windowImpl, documentImpl }) {
   // virtual keyboard opens.
   if (target.visualViewport) {
     const handleVisualViewportChange = () => {
+      // Only the keyboard may shrink the shell. iOS installed apps report a
+      // height short by the safe areas, so the CSS default owns the height.
       const height = target.visualViewport.height;
-      documentImpl.documentElement.style.setProperty('--viewport-height', `${height}px`);
+      if (height < documentImpl.documentElement.clientHeight - 80) {
+        documentImpl.documentElement.style.setProperty('--viewport-height', `${height}px`);
+      } else {
+        documentImpl.documentElement.style.removeProperty('--viewport-height');
+      }
       const offsetTop = Math.max(0, target.visualViewport.offsetTop);
       const header = documentImpl.querySelector('.session-header-bar');
       if (header) header.style.transform = `translateY(${offsetTop}px)`;

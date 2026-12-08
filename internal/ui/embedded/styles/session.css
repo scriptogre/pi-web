@@ -10,7 +10,14 @@
   --palette-surface: var(--surface);
   --palette-surface-2: var(--surface-2);
   --palette-text-soft: var(--text-soft);
-  --viewport-height: 100svh;
+  --viewport-height: 100dvh;
+}
+
+/* iOS installed apps report 100dvh, 100svh and visualViewport.height short by
+   the safe areas (WebKit 254868). The leftover strip cannot be painted, so the
+   shell must use 100vh there and pad its content past the home indicator. */
+@media (display-mode: standalone) {
+  :root { --viewport-height: 100vh; }
 }
 
     :root, [data-theme="dark"] {
@@ -3803,6 +3810,7 @@
            bottom-docked composer is pushed under the keyboard even though the
            fixed body already shrank to --viewport-height. Mirror the body fix. */
         height: calc(var(--viewport-height, 100svh) - 52px);
+        padding-bottom: env(safe-area-inset-bottom);
       }
 
       #sidebar {
@@ -3989,7 +3997,7 @@
       justify-content: space-between;
       gap: 10px;
       min-height: var(--session-footer-h);
-      padding: 0 16px env(safe-area-inset-bottom);
+      padding: 0 16px;
       font-size: 11px;
       background: var(--chrome-bg);
       border-top: 1px solid var(--dim);
