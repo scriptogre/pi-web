@@ -65,6 +65,7 @@ export function buildSessionLookups(entries = []) {
     if (rewritten?.message && entry.data?.rewrite?.after)
       rewritten.message = {
         ...rewritten.message,
+        original: rewritten.message.content, // the reply as the model wrote it
         content: [{ type: 'text', text: entry.data.rewrite.after }],
       };
 

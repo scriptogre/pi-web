@@ -3043,6 +3043,16 @@
       word-wrap: break-word;
     }
 
+    .message-original {
+      padding: var(--line-height);
+      padding-bottom: 0;
+      color: var(--dim);
+    }
+
+    .message-original > summary {
+      cursor: pointer;
+    }
+
     .message-timestamp + .assistant-text,
     .message-timestamp + .thinking-block {
       padding-top: 0;
