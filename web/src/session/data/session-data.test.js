@@ -57,7 +57,7 @@ describe('session data helpers', () => {
         parentId: 'a1',
         type: 'custom',
         customType: 'rewrite-auto',
-        data: { reply: { before: 'original', after: 'rewrite' } },
+        data: { rewrite: { before: 'original', after: 'rewrite' } },
       },
     ];
     const lookups = buildSessionLookups(entries);
