@@ -61,7 +61,9 @@ describe('session data helpers', () => {
       },
     ];
     const lookups = buildSessionLookups(entries);
-    expect(lookups.byId.get('a1').message.content).toEqual([{ type: 'text', text: 'rewrite' }]);
+    const message = lookups.byId.get('a1').message;
+    expect(message.content).toEqual([{ type: 'text', text: 'rewrite' }]);
+    expect(message.original).toEqual([{ type: 'text', text: 'original' }]);
   });
 
   it('applies label clear entries when building label lookups', () => {

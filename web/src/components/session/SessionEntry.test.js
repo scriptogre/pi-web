@@ -30,6 +30,23 @@ describe('SessionEntry', () => {
     expect(node.textContent).toContain('hi');
   });
 
+  it('keeps the original reply behind a disclosure', () => {
+    const entry = {
+      id: 'a',
+      type: 'message',
+      message: {
+        role: 'assistant',
+        content: [{ type: 'text', text: 'rewritten' }],
+        original: [{ type: 'text', text: 'as written' }],
+      },
+    };
+    const { container } = render(SessionEntry, { props: { entry, model: model([entry]) } });
+    const details = container.querySelector('details.message-original');
+    expect(details).not.toBeNull();
+    expect(details.textContent).toContain('Original');
+    expect(details.textContent).toContain('as written');
+  });
+
   it('renders nothing for tool-result entries', () => {
     const entry = {
       id: 'r',

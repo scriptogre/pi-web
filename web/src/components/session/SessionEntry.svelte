@@ -22,16 +22,14 @@
   const md = (text) => safeMarkedParse(text, { marked });
 
   const msg = $derived(entry?.type === 'message' ? entry.message : null);
-  const userText = $derived.by(() => {
-    if (!msg || msg.role !== 'user') return '';
-    const c = msg.content;
-    return typeof c === 'string'
-      ? c
-      : c
+  const textOf = (content) =>
+    typeof content === 'string'
+      ? content
+      : (content ?? [])
           .filter((b) => b.type === 'text')
           .map((b) => b.text)
           .join('\n');
-  });
+  const userText = $derived.by(() => (msg?.role === 'user' ? textOf(msg.content) : ''));
   const userImages = $derived(
     Array.isArray(msg?.content) ? msg.content.filter((b) => b.type === 'image') : [],
   );
@@ -80,6 +78,10 @@
           <div class="thinking-collapsed">Thinking ...</div>
         </div>{/if}
     {/each}
+    {#if msg.original}<details class="message-original">
+        <summary>Original</summary>
+        <div class="markdown-content">{@html md(textOf(msg.original))}</div>
+      </details>{/if}
     {#each msg.content as block, toolBlockIndex (toolBlockIndex)}{#if block.type === 'toolCall'}<ToolCall
           call={block}
           {model}
